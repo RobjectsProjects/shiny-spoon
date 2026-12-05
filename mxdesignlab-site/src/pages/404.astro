@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Page not found | MX Design Lab">
+  <Header />
+  <main id="main" class="wrap" style="padding:140px 0;text-align:center">
+    <div class="mono" style="color:var(--accent);margin-bottom:16px">404</div>
+    <h1 style="font-size:48px;letter-spacing:-.03em;margin:0 0 16px">This page isn't here.</h1>
+    <p style="color:var(--body);font-size:18px;margin:0 0 32px">It may have moved, or the link may be wrong.</p>
+    <a class="btn btn-dark" href="/">Back to home</a>
+  </main>
+  <Footer />
+</Base>

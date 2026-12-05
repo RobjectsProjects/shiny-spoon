@@ -1,0 +1,12 @@
+{
+  "name": "MX Design Lab",
+  "tagline": "Web design lab · Austin & Houston",
+  "description": "MX Design Lab is a small design lab that designs and builds fast, polished websites for small businesses, and stays on after launch to keep them that way.",
+  "email": "hello@mxdesignlab.com",
+  "replyTime": "two business days",
+  "location": "Austin & Houston, Texas",
+  "people": [
+    { "name": "Xavier", "city": "Austin", "role": "[Role]" },
+    { "name": "Mike", "city": "Houston", "role": "[Role]" }
+  ]
+}

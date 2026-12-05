@@ -1,0 +1,32 @@
+{
+  "services": [
+    {
+      "title": "Design & build",
+      "text": "A new website, designed around your business and built to load fast on every device.",
+      "points": ["Custom design, no templates", "Mobile-first, fast hosting", "Domain, email and launch setup"]
+    },
+    {
+      "title": "Redesign",
+      "text": "Your current site, rethought: clearer message, modern look, easier for customers to act on.",
+      "points": ["Content and structure review", "Refreshed visual design", "Smooth move to new hosting"]
+    },
+    {
+      "title": "Care plan",
+      "text": "We look after your site after launch so you never have to think about it.",
+      "points": ["Hosting and security updates", "Small content edits each month", "A direct line to the people who built it"],
+      "featured": true
+    }
+  ],
+  "process": [
+    { "title": "Intro call", "text": "We learn about your business, your customers and what the site needs to do." },
+    { "title": "Proposal", "text": "A written scope, timeline and quote. No surprises later." },
+    { "title": "Design", "text": "You see a clickable concept and give feedback before anything is built." },
+    { "title": "Build & launch", "text": "We build, test on every device, connect your domain and go live." }
+  ],
+  "faq": [
+    { "q": "How much does a website cost?", "a": "Every project is different, so we quote after a short intro call. You get a fixed price in writing before any work starts." },
+    { "q": "How long does it take?", "a": "Most sites launch in 4–8 weeks, depending on size and how quickly content comes together." },
+    { "q": "Who owns the domain and the site?", "a": "You do. Your domain is registered in your own account, or transferred to you at handoff." },
+    { "q": "Do you work with businesses outside Texas?", "a": "Yes. We're based in Austin and Houston and work with clients anywhere by video call." }
+  ]
+}

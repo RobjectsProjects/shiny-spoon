@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+import site from '../data/site.json';
+const links = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#lab', label: 'The Lab' },
+  { href: '/#faq', label: 'FAQ' },
+];
+---
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" aria-label="MX Design Lab, home"><Logo /></a>
+    <nav aria-label="Main" class="nav">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="btn btn-dark" href={`mailto:${site.email}`}>Start a project</a>
+    </nav>
+    <!-- Phone menu: works without JavaScript -->
+    <details class="menu">
+      <summary aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="sheet">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a class="btn btn-dark" href={`mailto:${site.email}`}>Start a project</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .header { border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+  .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+  .nav .btn { padding: 12px 20px; font-size: 15px; }
+  .menu { display: none; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .sheet { position: absolute; right: 0; top: 52px; background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 220px; box-shadow: 0 20px 40px -20px rgba(14,17,22,.3); }
+  .sheet a:not(.btn) { padding: 12px 8px; font-weight: 500; }
+  .sheet .btn { justify-content: center; margin-top: 8px; }
+  @media (max-width: 820px) { .nav { display: none; } .menu { display: block; } }
+</style>

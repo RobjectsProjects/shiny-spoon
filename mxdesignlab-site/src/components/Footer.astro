@@ -1,0 +1,12 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="wrap footer">
+  <span>© {year} {site.name} · {site.location}</span>
+  <a href={`mailto:${site.email}`}>{site.email}</a>
+</footer>
+
+<style>
+  .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 40px; padding-bottom: 40px; font-size: 14px; color: var(--graphite); }
+</style>

@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import content from '../data/content.json';
+const mail = `mailto:${site.email}`;
+const pad = (n) => String(n + 1).padStart(2, '0');
+---
+<Base>
+  <Header />
+  <main id="main">
+
+    <!-- Hero -->
+    <section id="top" class="wrap hero">
+      <div class="hero-copy">
+        <div class="mono tagline">{site.tagline}</div>
+        <h1>Considered websites for businesses that take their work seriously.</h1>
+        <p class="lead">{site.description}</p>
+        <div class="ctas">
+          <a class="btn btn-accent" href={mail}>Start a project</a>
+          <a class="btn btn-outline" href="#process">How we work</a>
+        </div>
+      </div>
+      <div class="browser" aria-hidden="true">
+        <div class="chrome"><span></span><span></span><span></span></div>
+        <div class="mock">
+          <div class="bar" style="width:30%;height:12px;background:var(--line)"></div>
+          <div class="bar" style="width:85%"></div>
+          <div class="bar" style="width:60%"></div>
+          <div class="pill"></div>
+          <div class="tiles"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="band-white">
+      <div class="wrap section">
+        <div class="mono eyebrow">Services</div>
+        <h2>Everything a small business needs to look established online.</h2>
+        <div class="cards">
+          {content.services.map((s, i) => (
+            <article class:list={['card', { featured: s.featured }]}>
+              <div class="mono num">{pad(i)}</div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="band-dark">
+      <div class="wrap section">
+        <div class="mono eyebrow on-dark">Process</div>
+        <h2>Four clear steps, from first call to launch day.</h2>
+        <ol class="steps">
+          {content.process.map((s, i) => (
+            <li>
+              <div class="mono on-dark">Step {pad(i)}</div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- The Lab -->
+    <section id="lab" class="wrap section lab">
+      <div class="lab-copy">
+        <div class="mono eyebrow">The lab</div>
+        <h2>Two brothers. One lab.</h2>
+        <p>We run MX Design Lab between Austin and Houston. You work directly with us, the people designing and building your site, from the first call through launch and beyond.</p>
+      </div>
+      <div class="people">
+        {site.people.map((p) => (
+          <figure>
+            <!-- Replace with: <img src="/team/name.jpg" alt="Name, co-founder" /> -->
+            <div class="photo mono">[Photo]</div>
+            <figcaption>
+              <h3>{p.name}</h3>
+              <p>Co-founder · {p.city} · {p.role}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="band-white">
+      <div class="wrap section faq">
+        <div class="faq-head">
+          <div class="mono eyebrow">FAQ</div>
+          <h2>Good questions</h2>
+        </div>
+        <div class="faq-list">
+          {content.faq.map((f) => (
+            <div class="qa">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="band-accent">
+      <div class="wrap section contact">
+        <h2>Have a project in mind?</h2>
+        <p>Tell us a little about your business and what you need. We'll reply within {site.replyTime}.</p>
+        <a class="btn btn-white" href={mail}>{site.email}</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 112px; }
+  .hero-copy { flex: 1 1 480px; min-width: 0; }
+  .tagline { color: var(--graphite); margin-bottom: 24px; }
+  h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 28px; }
+  .lead { font-size: 19px; line-height: 1.6; color: var(--body); margin: 0 0 40px; max-width: 540px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .browser { flex: 1 1 420px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 30px 60px -30px rgba(14,17,22,.25); overflow: hidden; }
+  .chrome { display: flex; gap: 6px; padding: 14px 16px; border-bottom: 1px solid #EEEEEA; }
+  .chrome span { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .mock { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .bar { height: 28px; background: var(--ink); border-radius: 6px; }
+  .pill { height: 40px; width: 150px; background: var(--accent); border-radius: 999px; margin-top: 8px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .tiles div { height: 96px; background: #F1F1EE; border-radius: 10px; }
+
+  /* Bands */
+  .band-white { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band-dark { background: var(--ink); color: var(--white); }
+  .band-accent { background: var(--accent); color: var(--white); }
+  .on-dark { color: var(--on-dark-muted); }
+
+  /* Services */
+  .cards { display: flex; flex-wrap: wrap; gap: 24px; }
+  .card { flex: 1 1 300px; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; background: var(--paper); }
+  .card .num { color: var(--graphite); }
+  .card h3 { font-size: 24px; margin: 20px 0 12px; }
+  .card p { font-size: 16px; line-height: 1.6; color: var(--body); margin: 0 0 20px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.9; color: var(--body); }
+  .card.featured { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .card.featured .num { color: var(--on-dark-muted); }
+  .card.featured p, .card.featured ul { color: var(--on-dark); }
+
+  /* Process */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--dark-line); border: 1px solid var(--dark-line); border-radius: var(--radius); overflow: hidden; }
+  .steps li { background: var(--ink); padding: 32px; }
+  .steps h3 { font-size: 22px; margin: 16px 0 10px; }
+  .steps p { margin: 0; color: var(--on-dark); font-size: 15px; line-height: 1.6; }
+
+  /* Lab */
+  .lab { display: flex; flex-wrap: wrap; gap: 56px; }
+  .lab-copy { flex: 1 1 380px; min-width: 0; }
+  .lab-copy h2 { margin-bottom: 24px; }
+  .lab-copy p { font-size: 17px; line-height: 1.7; color: var(--body); margin: 0; }
+  .people { flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  figure { margin: 0; }
+  .photo { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--muted-bg); display: flex; align-items: center; justify-content: center; color: var(--graphite); }
+  figcaption h3 { font-size: 20px; margin: 18px 0 4px; }
+  figcaption p { margin: 0; color: var(--graphite); font-size: 15px; }
+
+  /* FAQ */
+  .faq { display: flex; flex-wrap: wrap; gap: 56px; }
+  .faq-head { flex: 1 1 300px; }
+  .faq-head h2 { margin: 0; }
+  .faq-list { flex: 2 1 520px; min-width: 0; }
+  .qa { border-top: 1px solid var(--line); padding: 24px 0; }
+  .qa:last-child { border-bottom: 1px solid var(--line); }
+  .qa h3 { font-family: var(--font-body); font-size: 18px; margin: 0 0 8px; }
+  .qa p { margin: 0; color: var(--body); font-size: 16px; line-height: 1.6; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -.035em; line-height: 1.05; margin: 0 auto 20px; max-width: none; }
+  .contact p { font-size: 19px; line-height: 1.6; margin: 0 auto 40px; max-width: 560px; color: #E6E9FF; }
+
+  @media (max-width: 700px) {
+    .hero { padding-top: 56px; padding-bottom: 72px; gap: 40px; }
+    .people { gap: 16px; }
+  }
+</style>
